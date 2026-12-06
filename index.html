@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- ═══════════════════════════════════════════════════════════════════
-     DANIEL UUSITALO / personal site v0.15.2
+     DANIEL UUSITALO / personal site v0.15.3
      Hand-written. No framework, no bundler. External dependencies: Google Fonts + GoatCounter (cookieless analytics).
      Companion pages: writing.html (generated), press-kit.html, gallery.html, 404.html.
      Project conventions & editing guide: see CLAUDE.md in this folder.
@@ -611,7 +611,9 @@ html:not(.js) #flash{display:none}
 @keyframes snapfade{from{opacity:.92}to{opacity:0}}
 
 /* shutter line on a tab change: decorative only. The panel has already
-   swapped when it runs, so it never delays or blocks anything */
+   swapped when it runs, so it never delays or blocks anything. The script
+   sets `top` to the new panel's top edge, under the tab bar; 50% is only
+   the fallback */
 #shutter{
   position:fixed;top:50%;left:0;right:0;height:2px;background:var(--fg);
   z-index:var(--z-shutter);pointer-events:none;opacity:0;transform:scaleX(0);
@@ -1455,7 +1457,7 @@ html.js .ev:not(.on){opacity:0;transform:translateY(14px)}
   </div>
   <!-- caption row: the version and the NOW rotator share one strip -->
   <div class="meta">
-    <span>PERSONAL SITE / V0.15.2</span>
+    <span>PERSONAL SITE / V0.15.3</span>
     <div class="nowline">NOW / <span id="rot">SOURCING THE NORDICS</span></div>
   </div>
   <h1>Daniel <span class="hollow">Uusitalo</span></h1>
@@ -1815,7 +1817,7 @@ html.js .ev:not(.on){opacity:0;transform:translateY(14px)}
     <div class="f-small">
       <span>&copy; 2026 Daniel Uusitalo. Hand-written, no cookies</span>
       <span>[1][2][3] tabs &middot; [G] grid &middot; [F] flash &middot; <button type="button" class="f-neg" id="neg-toggle" aria-pressed="false">[D] negative</button></span>
-      <span>V0.15.2 / DEPLOYED 2026.12.06</span>
+      <span>V0.15.3 / DEPLOYED 2026.12.06</span>
     </div>
   </div>
 </footer>
@@ -2483,21 +2485,27 @@ safely(function tabs(){
      bar wherever it sticks, the topbar once a static bar has gone. */
   const stickyBar = document.querySelector('.tabbar');
   const topbar = document.querySelector('.topbar');
+  /* Returns where the panel's top edge comes to rest in the viewport, so
+     the shutter line can mark the boundary between the tabs and the panel
+     that changed, rather than cutting across the hero above them. */
   function settleUnderBar(panel){
-    if(!stickyBar) return;
     const t = getComputedStyle(panel).transform;
     const top = panel.getBoundingClientRect().top - (t && t!=='none' ? new DOMMatrix(t).m42 : 0);
+    if(!stickyBar) return top;
     const bar = Math.max(stickyBar.getBoundingClientRect().bottom,
                          topbar ? topbar.getBoundingClientRect().bottom : 0);
-    if(top >= bar - 1) return;
+    if(top >= bar - 1) return top;
     window.scrollTo({top: scrollY + top - bar, behavior: REDUCED ? 'instant' : 'smooth'});
+    return bar;
   }
   function go(id){
     const panel = document.getElementById(id);
     if(!panel || panel.classList.contains('active')) return;
     activate(id);
-    settleUnderBar(panel);
+    const edge = settleUnderBar(panel);
     if(REDUCED || !shutter) return;
+    /* the line sits on the panel's top edge, kept on screen */
+    shutter.style.top = Math.round(Math.min(Math.max(edge, 0), innerHeight - 2)) + 'px';
     shutter.classList.remove('fire');
     void shutter.offsetWidth;   /* restart the animation on a quick repeat */
     shutter.classList.add('fire');

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.15.3 - 2026-12-06 "on the edge"
+
+Behaviour fix. Nothing a crawler reads changed.
+
+- **Tab shutter line.** The line that marks a tab switch was fixed at the middle of the screen, so near the top of the page it cut across the hero, which does not change. It now runs along the top edge of the new panel, just under the tab bar, wherever that edge comes to rest after the switch. `settleUnderBar` returns that position; the CSS `top:50%` is only the fallback. Checked at 1440, 800 and 390 wide, from the top of the page and from deep in a panel: the line lands on the tab bar's bottom edge in all six.
+
 ## v0.15.2 - 2026-12-06 "results"
 
 Content-only release. The LIBRARY build cards gain outcomes and move closer to one length. The only crawler-visible change is the projects mirror, regenerated from `BUILDS`.
