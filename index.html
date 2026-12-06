@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- ═══════════════════════════════════════════════════════════════════
-     DANIEL UUSITALO / personal site v0.15.1
+     DANIEL UUSITALO / personal site v0.15.2
      Hand-written. No framework, no bundler. External dependencies: Google Fonts + GoatCounter (cookieless analytics).
      Companion pages: writing.html (generated), press-kit.html, gallery.html, 404.html.
      Project conventions & editing guide: see CLAUDE.md in this folder.
@@ -1455,7 +1455,7 @@ html.js .ev:not(.on){opacity:0;transform:translateY(14px)}
   </div>
   <!-- caption row: the version and the NOW rotator share one strip -->
   <div class="meta">
-    <span>PERSONAL SITE / V0.15.1</span>
+    <span>PERSONAL SITE / V0.15.2</span>
     <div class="nowline">NOW / <span id="rot">SOURCING THE NORDICS</span></div>
   </div>
   <h1>Daniel <span class="hollow">Uusitalo</span></h1>
@@ -1748,16 +1748,16 @@ html.js .ev:not(.on){opacity:0;transform:translateY(14px)}
          the markers; edit BUILDS and re-run the script. -->
     <div class="proj-grid" id="builds-grid">
 <!-- GEN:BUILDS -->
-      <div class="proj feat"><span class="pnum">PRJ/01 / LIVE</span><h3>Team Intelligence</h3><p class="pdesc">Due diligence on startup teams, used on live deal flow. Two separate lenses: a scored founder questionnaire, and an evidence pipeline that extracts claims from decks, CVs and call transcripts, checks them against web search, Nordic company registries and domain records, and grades each dimension with a confidence interval.</p><div class="ptags"><span>typescript</span><span>supabase</span><span>vercel</span></div></div>
+      <div class="proj feat"><span class="pnum">PRJ/01 / LIVE</span><h3>Team Intelligence</h3><p class="pdesc">Due diligence on startup teams. A scored founder questionnaire plus an evidence pipeline that checks claims from decks, CVs and calls against web search, company registries and domain records. Used on 5 pre-seed to Series A deals, €16.5M in transaction volume, replacing around €10k of external team assessments (Dec 2026).</p><div class="ptags"><span>typescript</span><span>supabase</span><span>vercel</span></div></div>
       <div class="proj feat"><span class="pnum">PRJ/02 / IN DEVELOPMENT</span><h3>DD-Dev</h3><p class="pdesc">Document transfer and validation for due diligence. Versioned, access-controlled storage for sensitive files.</p><div class="ptags"><span>react</span><span>supabase</span><span>typescript</span></div></div>
       <a class="proj" href="https://www.huurhel.nl/" target="_blank" rel="noopener"><span class="pnum">PRJ/03 / LIVE</span><h3>HuurHel</h3><p class="pdesc">Reviews of Dutch rental properties. Search by address on a map and read what previous tenants reported. Reviews are not verified.</p><div class="ptags"><span>react</span><span>supabase</span><span>leaflet</span></div></a>
-      <a class="proj" href="https://github.com/danieljpuusitalo/FloatNote" target="_blank" rel="noopener"><span class="pnum">PRJ/04 / LIVE</span><h3>FloatNote</h3><p class="pdesc">Always-on-top to-do app for Windows. Four lists (Today, Next, Waiting, Later), a morning pick, global-hotkey capture and per-record sync between devices. A scheduled Claude job drops suggested to-dos into an inbox folder for review. Notes and habits as secondary tabs.</p><div class="ptags"><span>electron</span><span>javascript</span><span>firebase</span></div></a>
+      <a class="proj" href="https://github.com/danieljpuusitalo/FloatNote" target="_blank" rel="noopener"><span class="pnum">PRJ/04 / LIVE</span><h3>FloatNote</h3><p class="pdesc">Always-on-top to-do app for Windows with four lists, a morning pick and hotkey capture. Each weekday a scheduled Claude job reads sent mail and project checkpoints and suggests to-dos. Its own Cloudflare sync server, replacing Firebase, runs the same app on the phone.</p><div class="ptags"><span>electron</span><span>javascript</span><span>cloudflare</span></div></a>
       <a class="proj" href="https://github.com/danieljpuusitalo/nexus" target="_blank" rel="noopener"><span class="pnum">PRJ/05 / IN DEVELOPMENT</span><h3>Nexus</h3><p class="pdesc">Record layer over meeting notetakers. Regroups transcripts by person instead of by meeting and keeps a ledger of commitments made and owed.</p><div class="ptags"><span>react</span><span>typescript</span><span>vite</span></div></a>
-      <div class="proj"><span class="pnum">PRJ/06 / LIVE</span><h3>OCS-Engine</h3><p class="pdesc">Social media automation for a chiropractic studio group in the Netherlands. Schedules posts to Instagram, Facebook and Google Business listings, through a compliance linter and a veto window in Notion. An analytics dashboard tracks reach, engagement and bookings, with a booking forecast.</p><div class="ptags"><span>python</span><span>github actions</span><span>notion</span></div></div>
-      <a class="proj" href="https://github.com/danieljpuusitalo/equity-cockpit" target="_blank" rel="noopener"><span class="pnum">PRJ/07 / LIVE</span><h3>Equity Cockpit</h3><p class="pdesc">Personal portfolio monitor. Joins a broker export, Yahoo Finance prices and a written decision log, and sends a Telegram alert only when something changed or the three disagree. Allocation treemap, sector and country exposure looked through funds, concentration and a reporting calendar.</p><div class="ptags"><span>python</span><span>yfinance</span><span>telegram</span></div></a>
-      <a class="proj" href="https://github.com/danieljpuusitalo/danieljpuusitalo" target="_blank" rel="noopener"><span class="pnum">PRJ/08 / LIVE</span><h3>This Website</h3><p class="pdesc">This page. Hand-written HTML, CSS and JavaScript plus four companion pages, no framework or bundler. Zero-dependency Node scripts generate crawlable archives from the arrays that render the page, and a GitHub Action re-snapshots the contribution heatmap.</p><div class="ptags"><span>javascript</span><span>node</span><span>github pages</span></div></a>
-      <a class="proj" href="https://chromewebstore.google.com/detail/sifter/bjmipjakmbcipmioiiboacddkjmbjfck?hl=en" target="_blank" rel="noopener"><span class="pnum">PRJ/09 / LIVE</span><h3>Sifter</h3><p class="pdesc">Chrome extension that hides sponsored posts and promoted results that ad blockers miss because they are built like regular content. Per-site adapters find each post in the live DOM, read its label and hide it in place within a per-batch time budget. Plain-English mute rules on top. No backend, no remote code, no analytics.</p><div class="ptags"><span>typescript</span><span>wxt</span><span>preact</span></div></a>
-      <div class="proj"><span class="pnum">PRJ/10 / IN DEVELOPMENT</span><h3>Salient</h3><p class="pdesc">Browser tower defence game with upgrade paths, a resource economy, a town-building campaign and a classic wave mode. Runs on a deterministic lockstep simulation (integer maths, seeded randomness, a golden replay hash in the tests) so co-op can be added without a rewrite.</p><div class="ptags"><span>typescript</span><span>three.js</span><span>webgpu</span></div></div>
+      <div class="proj"><span class="pnum">PRJ/06 / LIVE</span><h3>OCS-Engine</h3><p class="pdesc">Social media engine for two chiropractic studios with annual revenues of €900k, built to drive appointments, visibility and SEO. Posts to Instagram, Facebook and Google Business through a compliance check and a veto window in Notion, with a dashboard that forecasts bookings.</p><div class="ptags"><span>python</span><span>github actions</span><span>notion</span></div></div>
+      <a class="proj" href="https://github.com/danieljpuusitalo/equity-cockpit" target="_blank" rel="noopener"><span class="pnum">PRJ/07 / LIVE</span><h3>Equity Cockpit</h3><p class="pdesc">Personal portfolio monitor. Joins a broker export, Yahoo Finance prices and a written decision log, and sends a Telegram alert only when something changed or the three disagree. Allocation treemap plus sector and country exposure looked through funds.</p><div class="ptags"><span>python</span><span>yfinance</span><span>telegram</span></div></a>
+      <a class="proj" href="https://github.com/danieljpuusitalo/danieljpuusitalo" target="_blank" rel="noopener"><span class="pnum">PRJ/08 / LIVE</span><h3>This Website</h3><p class="pdesc">This page. Hand-written HTML, CSS and JavaScript across five pages, no framework or bundler. Small Node scripts generate the crawlable archives from the arrays that render the page, and a GitHub Action refreshes the contribution heatmap.</p><div class="ptags"><span>javascript</span><span>node</span><span>github pages</span></div></a>
+      <a class="proj" href="https://chromewebstore.google.com/detail/sifter/bjmipjakmbcipmioiiboacddkjmbjfck?hl=en" target="_blank" rel="noopener"><span class="pnum">PRJ/09 / LIVE</span><h3>Sifter</h3><p class="pdesc">Chrome extension that hides the sponsored posts and promoted results ad blockers miss because they are built like regular content. Per-site adapters read each post's label and hide it in place, with plain-English mute rules on top. No backend, no analytics. 900 installs (Dec 2026).</p><div class="ptags"><span>typescript</span><span>wxt</span><span>preact</span></div></a>
+      <div class="proj"><span class="pnum">PRJ/10 / IN DEVELOPMENT</span><h3>Salient</h3><p class="pdesc">Browser tower defence game with upgrade paths, a resource economy, a town-building campaign and a classic wave mode. Built on a deterministic lockstep simulation, so co-op can be added without a rewrite.</p><div class="ptags"><span>typescript</span><span>three.js</span><span>webgpu</span></div></div>
 <!-- /GEN:BUILDS -->
     </div>
 
@@ -1815,7 +1815,7 @@ html.js .ev:not(.on){opacity:0;transform:translateY(14px)}
     <div class="f-small">
       <span>&copy; 2026 Daniel Uusitalo. Hand-written, no cookies</span>
       <span>[1][2][3] tabs &middot; [G] grid &middot; [F] flash &middot; <button type="button" class="f-neg" id="neg-toggle" aria-pressed="false">[D] negative</button></span>
-      <span>V0.15.1 / DEPLOYED 2026.11.28</span>
+      <span>V0.15.2 / DEPLOYED 2026.12.06</span>
     </div>
   </div>
 </footer>
@@ -2136,7 +2136,7 @@ const EVENT_CHECKLIST = [
 /* builds: gh = repo URL if public */
 const BUILDS = [
   {num:"PRJ/01 / LIVE", name:"Team Intelligence",
-   desc:"Due diligence on startup teams, used on live deal flow. Two separate lenses: a scored founder questionnaire, and an evidence pipeline that extracts claims from decks, CVs and call transcripts, checks them against web search, Nordic company registries and domain records, and grades each dimension with a confidence interval.",
+   desc:"Due diligence on startup teams. A scored founder questionnaire plus an evidence pipeline that checks claims from decks, CVs and calls against web search, company registries and domain records. Used on 5 pre-seed to Series A deals, €16.5M in transaction volume, replacing around €10k of external team assessments (Dec 2026).",
    tags:["typescript","supabase","vercel"], gh:""},
   {num:"PRJ/02 / IN DEVELOPMENT", name:"DD-Dev",
    desc:"Document transfer and validation for due diligence. Versioned, access-controlled storage for sensitive files.",
@@ -2145,25 +2145,25 @@ const BUILDS = [
    desc:"Reviews of Dutch rental properties. Search by address on a map and read what previous tenants reported. Reviews are not verified.",
    tags:["react","supabase","leaflet"], gh:"https://www.huurhel.nl/"}, /* product URL, repo is private */
   {num:"PRJ/04 / LIVE", name:"FloatNote",
-   desc:"Always-on-top to-do app for Windows. Four lists (Today, Next, Waiting, Later), a morning pick, global-hotkey capture and per-record sync between devices. A scheduled Claude job drops suggested to-dos into an inbox folder for review. Notes and habits as secondary tabs.",
-   tags:["electron","javascript","firebase"], gh:"https://github.com/danieljpuusitalo/FloatNote"},
+   desc:"Always-on-top to-do app for Windows with four lists, a morning pick and hotkey capture. Each weekday a scheduled Claude job reads sent mail and project checkpoints and suggests to-dos. Its own Cloudflare sync server, replacing Firebase, runs the same app on the phone.",
+   tags:["electron","javascript","cloudflare"], gh:"https://github.com/danieljpuusitalo/FloatNote"},
   {num:"PRJ/05 / IN DEVELOPMENT", name:"Nexus",
    desc:"Record layer over meeting notetakers. Regroups transcripts by person instead of by meeting and keeps a ledger of commitments made and owed.",
    tags:["react","typescript","vite"], gh:"https://github.com/danieljpuusitalo/nexus"},
   {num:"PRJ/06 / LIVE", name:"OCS-Engine",
-   desc:"Social media automation for a chiropractic studio group in the Netherlands. Schedules posts to Instagram, Facebook and Google Business listings, through a compliance linter and a veto window in Notion. An analytics dashboard tracks reach, engagement and bookings, with a booking forecast.",
+   desc:"Social media engine for two chiropractic studios with annual revenues of €900k, built to drive appointments, visibility and SEO. Posts to Instagram, Facebook and Google Business through a compliance check and a veto window in Notion, with a dashboard that forecasts bookings.",
    tags:["python","github actions","notion"], gh:""},
   {num:"PRJ/07 / LIVE", name:"Equity Cockpit",
-   desc:"Personal portfolio monitor. Joins a broker export, Yahoo Finance prices and a written decision log, and sends a Telegram alert only when something changed or the three disagree. Allocation treemap, sector and country exposure looked through funds, concentration and a reporting calendar.",
+   desc:"Personal portfolio monitor. Joins a broker export, Yahoo Finance prices and a written decision log, and sends a Telegram alert only when something changed or the three disagree. Allocation treemap plus sector and country exposure looked through funds.",
    tags:["python","yfinance","telegram"], gh:"https://github.com/danieljpuusitalo/equity-cockpit"},
   {num:"PRJ/08 / LIVE", name:"This Website",
-   desc:"This page. Hand-written HTML, CSS and JavaScript plus four companion pages, no framework or bundler. Zero-dependency Node scripts generate crawlable archives from the arrays that render the page, and a GitHub Action re-snapshots the contribution heatmap.",
+   desc:"This page. Hand-written HTML, CSS and JavaScript across five pages, no framework or bundler. Small Node scripts generate the crawlable archives from the arrays that render the page, and a GitHub Action refreshes the contribution heatmap.",
    tags:["javascript","node","github pages"], gh:"https://github.com/danieljpuusitalo/danieljpuusitalo"},
   {num:"PRJ/09 / LIVE", name:"Sifter",
-   desc:"Chrome extension that hides sponsored posts and promoted results that ad blockers miss because they are built like regular content. Per-site adapters find each post in the live DOM, read its label and hide it in place within a per-batch time budget. Plain-English mute rules on top. No backend, no remote code, no analytics.",
+   desc:"Chrome extension that hides the sponsored posts and promoted results ad blockers miss because they are built like regular content. Per-site adapters read each post's label and hide it in place, with plain-English mute rules on top. No backend, no analytics. 900 installs (Dec 2026).",
    tags:["typescript","wxt","preact"], gh:"https://chromewebstore.google.com/detail/sifter/bjmipjakmbcipmioiiboacddkjmbjfck?hl=en"}, /* Chrome Web Store listing */
   {num:"PRJ/10 / IN DEVELOPMENT", name:"Salient",
-   desc:"Browser tower defence game with upgrade paths, a resource economy, a town-building campaign and a classic wave mode. Runs on a deterministic lockstep simulation (integer maths, seeded randomness, a golden replay hash in the tests) so co-op can be added without a rewrite.",
+   desc:"Browser tower defence game with upgrade paths, a resource economy, a town-building campaign and a classic wave mode. Built on a deterministic lockstep simulation, so co-op can be added without a rewrite.",
    tags:["typescript","three.js","webgpu"], gh:""} /* repo is private */
 ];
 
@@ -2176,19 +2176,19 @@ const BUILDS_OVERRIDES = {
     desc:"Reviews of Dutch rental properties. Search by address on a map and read what previous tenants reported. Reviews are not verified.",
     tags:["react","supabase","leaflet"], url:"https://www.huurhel.nl/", skipApi:true}, /* product URL, repo is private */
   'FloatNote':       {num:"PRJ/04 / LIVE", name:"FloatNote",
-    desc:"Always-on-top to-do app for Windows. Four lists (Today, Next, Waiting, Later), a morning pick, global-hotkey capture and per-record sync between devices. A scheduled Claude job drops suggested to-dos into an inbox folder for review. Notes and habits as secondary tabs.",
-    tags:["electron","javascript","firebase"]},
+    desc:"Always-on-top to-do app for Windows with four lists, a morning pick and hotkey capture. Each weekday a scheduled Claude job reads sent mail and project checkpoints and suggests to-dos. Its own Cloudflare sync server, replacing Firebase, runs the same app on the phone.",
+    tags:["electron","javascript","cloudflare"]},
   'nexus':           {num:"PRJ/05 / IN DEVELOPMENT", name:"Nexus",
     desc:"Record layer over meeting notetakers. Regroups transcripts by person instead of by meeting and keeps a ledger of commitments made and owed.",
     tags:["react","typescript","vite"]},
   'equity-cockpit':  {num:"PRJ/07 / LIVE", name:"Equity Cockpit",
-    desc:"Personal portfolio monitor. Joins a broker export, Yahoo Finance prices and a written decision log, and sends a Telegram alert only when something changed or the three disagree. Allocation treemap, sector and country exposure looked through funds, concentration and a reporting calendar.",
+    desc:"Personal portfolio monitor. Joins a broker export, Yahoo Finance prices and a written decision log, and sends a Telegram alert only when something changed or the three disagree. Allocation treemap plus sector and country exposure looked through funds.",
     tags:["python","yfinance","telegram"]},
   'danieljpuusitalo': {num:"PRJ/08 / LIVE", name:"This Website",
-    desc:"This page. Hand-written HTML, CSS and JavaScript plus four companion pages, no framework or bundler. Zero-dependency Node scripts generate crawlable archives from the arrays that render the page, and a GitHub Action re-snapshots the contribution heatmap.",
+    desc:"This page. Hand-written HTML, CSS and JavaScript across five pages, no framework or bundler. Small Node scripts generate the crawlable archives from the arrays that render the page, and a GitHub Action refreshes the contribution heatmap.",
     tags:["javascript","node","github pages"]},
   'sifter':          {num:"PRJ/09 / LIVE", name:"Sifter",
-    desc:"Chrome extension that hides sponsored posts and promoted results that ad blockers miss because they are built like regular content. Per-site adapters find each post in the live DOM, read its label and hide it in place within a per-batch time budget. Plain-English mute rules on top. No backend, no remote code, no analytics.",
+    desc:"Chrome extension that hides the sponsored posts and promoted results ad blockers miss because they are built like regular content. Per-site adapters read each post's label and hide it in place, with plain-English mute rules on top. No backend, no analytics. 900 installs (Dec 2026).",
     tags:["typescript","wxt","preact"], url:"https://chromewebstore.google.com/detail/sifter/bjmipjakmbcipmioiiboacddkjmbjfck?hl=en"}, /* Chrome Web Store listing */
   'FloatNote-mac':    {skipApi:true},
 };

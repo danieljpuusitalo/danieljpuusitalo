@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.15.2 - 2026-12-06 "results"
+
+Content-only release. The LIBRARY build cards gain outcomes and move closer to one length. The only crawler-visible change is the projects mirror, regenerated from `BUILDS`.
+
+- **Team Intelligence** states its use: 5 pre-seed to Series A deals, €16.5M in transaction volume, around €10k of external team assessments replaced (Dec 2026). "Nordic company registries" becomes "company registries".
+- **OCS-Engine** names its scale and purpose: two chiropractic studios with annual revenues of €900k, built to drive appointments, visibility and SEO.
+- **Sifter** states 900 installs (Dec 2026).
+- **FloatNote** is brought up to date: the weekday Claude job, and the Cloudflare sync server that is replacing Firebase and runs the same app on the phone. Its tags swap `firebase` for `cloudflare`.
+- **Equity Cockpit**, **This Website** and **Salient** are shortened.
+
 ## v0.15.1 - 2026-11-28 "back on top"
 
 Phone follow-up. Nothing a crawler reads changed.
