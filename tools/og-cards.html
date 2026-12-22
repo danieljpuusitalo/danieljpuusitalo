@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Template for the share images in og/. One card per companion page.
+     Not a generator with a check: the images change only when a photo or
+     a title below does. To redraw one, open this file at
+     tools/og-cards.html?card=writing (or gallery, press-kit, fi, sv) in a
+     1200x630 viewport, screenshot it as JPEG at quality 88 and save it as
+     og/<card>.jpg. The homepage and 404 keep og.png. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Share image template</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=JetBrains+Mono:wght@400;500&display=block">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{width:1200px;height:630px;overflow:hidden;position:relative;background:#0a0a0a;color:#f4f4f1;font-family:'Inter Tight',sans-serif}
+  .dots{position:absolute;inset:0;background:radial-gradient(rgba(244,244,241,.07) 1px,transparent 1.4px) 0 0/14px 14px}
+  .photo{position:absolute;top:0;right:0;bottom:0;width:500px;background:#0a0a0a}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12)}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a 0,rgba(10,10,10,0) 26%),radial-gradient(ellipse at 60% 45%,transparent 55%,rgba(0,0,0,.45))}
+  .copy{position:absolute;left:92px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
+  .kicker,.sub{font:500 19px/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#a9a9a4}
+  h1{font-weight:900;font-size:92px;line-height:.98;letter-spacing:-.03em;text-transform:uppercase;margin:22px 0 28px}
+  h1 span{display:block;color:#0a0a0a;-webkit-text-stroke:4px #f4f4f1;paint-order:stroke fill;letter-spacing:-.015em}
+  i{position:absolute;width:28px;height:28px;border:3px solid #a9a9a4}
+  .a{top:48px;left:48px;border-right:0;border-bottom:0}.b{top:48px;right:48px;border-left:0;border-bottom:0}
+  .c{bottom:48px;left:48px;border-right:0;border-top:0}.d{bottom:48px;right:48px;border-left:0;border-top:0}
+</style>
+</head>
+<body>
+<div class="dots"></div>
+<div class="photo"><img alt=""></div>
+<div class="copy"><p class="kicker"></p><h1></h1><p class="sub"></p></div>
+<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>
+<script>
+const CARDS = {
+  'writing':   {lang:'en', kicker:'Daniel Uusitalo', h:['Writing','archive'], sub:'Op-eds, columns, interviews', img:'daniel-uusitalo-machn-leipzig-2026.jpg', pos:'50% 30%'},
+  'gallery':   {lang:'en', kicker:'Daniel Uusitalo', h:['Photo','archive'],   sub:'Talks, panels, jury duty',    img:'daniel-uusitalo-tirana-slushd-2025-onstage.jpg', pos:'50% 30%'},
+  'press-kit': {lang:'en', kicker:'Daniel Uusitalo', h:['Press','kit'],       sub:'Bios, headshots, topics',     img:'portrait.jpg', pos:'50% 20%'},
+  'fi':        {lang:'fi', kicker:'Suomeksi',        h:['Daniel','Uusitalo'], sub:'Sijoittaja, 4impact capital', img:'portrait.jpg', pos:'50% 20%'},
+  'sv':        {lang:'sv', kicker:'På svenska',      h:['Daniel','Uusitalo'], sub:'Investerare, 4impact capital', img:'portrait.jpg', pos:'50% 20%'},
+};
+const c = CARDS[new URLSearchParams(location.search).get('card')] || CARDS.writing;
+document.documentElement.lang = c.lang;
+document.querySelector('.kicker').textContent = c.kicker;
+document.querySelector('.sub').textContent = c.sub;
+const h = document.querySelector('h1'), s = document.createElement('span');
+s.textContent = c.h[1]; h.append(c.h[0], s);
+const img = document.querySelector('img');
+img.src = '../photos/' + c.img; img.style.objectPosition = c.pos;
+</script>
+</body>
+</html>

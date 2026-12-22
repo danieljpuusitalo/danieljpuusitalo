@@ -1,6 +1,6 @@
 # CLAUDE.md — danieljpuusitalo personal site
 
-Personal website of Daniel Uusitalo — venture capitalist at 4impact capital, The Hague (Investor; leads Nordic sourcing; writes publicly). Hand-written static site, currently v0.16.0. Hosted on GitHub Pages, served at the custom domain **https://danieluusitalo.com/** (the `danieljpuusitalo.github.io/danieljpuusitalo/` URL now 301-redirects here).
+Personal website of Daniel Uusitalo — venture capitalist at 4impact capital, The Hague (Investor; leads Nordic sourcing; writes publicly). Hand-written static site, currently v0.17.0. Hosted on GitHub Pages, served at the custom domain **https://danieluusitalo.com/** (the `danieljpuusitalo.github.io/danieljpuusitalo/` URL now 301-redirects here).
 
 ## Positioning — non-negotiables
 
@@ -11,7 +11,7 @@ Identity-facing copy leads **person-first**, not employer-first.
 - 4impact references are otherwise kept light and factual: the WORK-panel fund-specs card, `worksFor` in schema, the CV role entry, contact/footer. Helen Ventures is a **past** role — never present-tense.
 
   **Amended 2026-09-18 (Daniel approved the new bio explicitly).** v0.4.x/v0.5.0 deliberately stripped "4impact capital" *out* of the descriptions to read person-first. The employer is now back, but only in the predicate of the canonical bio. Person-first is unchanged as a rule: Daniel is still the grammatical subject and the page is still about him, not the fund. The reason for the reversal is entity resolution, not positioning. `worksFor` is structured data and structured data is not what gets excerpted, so with no employer in any readable prose there was no name-to-organisation triple on the site at all. Do not extend this into employer-led copy anywhere else.
-- **Canonical bio — reuse VERBATIM, do not paraphrase.** It must stay byte-identical across `index.html` (meta/OG/Twitter/JSON-LD `Person.description` **and the visible lead paragraph of the BIO panel**), `press-kit.html`, `writing.html`, Gravatar, and every third-party profile:
+- **Canonical bio — reuse VERBATIM, do not paraphrase.** It must stay byte-identical across `index.html` (meta/OG/Twitter/JSON-LD `Person.description` **and the visible lead paragraph of the BIO panel**), `press-kit.html`, `writing.html`, `README.md`, `llms.txt`, Gravatar, and every third-party profile:
 
   > Daniel Uusitalo is a venture capitalist at 4impact capital, where he invests in early-stage European software companies across the Nordics, DACH and Benelux. Born in Finland and based in The Hague, he is a Climate Reality Leader and writes about start-ups, artificial intelligence and climate tech.
 
@@ -83,7 +83,14 @@ Identity-facing copy leads **person-first**, not employer-first.
 | `favicon.ico`, `favicon.png` | The site icon at 16/32/48 and 192px, linked from all seven pages. Real files, not a `data:` SVG: Google's favicon docs do not list SVG, and search showed a generic globe while the icon was one. Keep the URLs stable. |
 | `press-kit.html` | Standalone press kit page (linked from footer) |
 | `404.html` | Custom 404 page |
-| `og.png` | Open Graph image (1200×630) |
+| `og.png` | Open Graph image (1200×630) of the homepage and the 404 page |
+| `og/*.jpg` | One share image per companion and language page, drawn from `tools/og-cards.html` (how to redraw one is in its header). Outside `photos/` so the orphan check ignores them |
+| `tools/og-cards.html` | Template for the images in `og/`. Not a page of the site: `noindex`, linked from nowhere |
+| `llms.txt` | Plain-text guide to the site for AI crawlers. Hand-written; opens with the canonical bio, verbatim. Lists pages, not articles, so it does not go stale |
+| `tools/indexnow.mjs` | Tells Bing and the other IndexNow engines which pages changed. Run by hand after a push that moves a `<lastmod>` is live |
+| `a97ac9056ab4896a5e1a17ecb332cc66.txt` | IndexNow key. Public by design; do not rename or delete |
+| `README.md` | Shown on Daniel's GitHub profile, so it is about him, not the code. Opens with the canonical bio, verbatim |
+| `docs/SITE.md` | How the site works, for a reader of the repo |
 | `photos/` | All images — local, compressed, lazy-loaded except the bio portrait and the first two gallery images, which load eagerly |
 | `photos/portrait.jpg` | Color headshot |
 | `photos/portrait-bw.jpg` | B/W headshot derivative (grayscale + contrast 1.2) |

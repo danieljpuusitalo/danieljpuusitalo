@@ -1,0 +1,24 @@
+# Daniel Uusitalo
+
+> Daniel Uusitalo is a venture capitalist at 4impact capital, where he invests in early-stage European software companies across the Nordics, DACH and Benelux. Born in Finland and based in The Hague, he is a Climate Reality Leader and writes about start-ups, artificial intelligence and climate tech.
+
+This is his personal website. The pages below are plain HTML and readable without JavaScript.
+
+## Pages
+
+- [Home](https://danieluusitalo.com/): biography, work, career record, projects
+- [Writing archive](https://danieluusitalo.com/writing.html): every published piece, split into articles he wrote and articles that interview or quote him, with links to the originals
+- [Press kit](https://danieluusitalo.com/press-kit.html): biographies in several lengths, headshots, speaking topics, contact
+- [Photo archive](https://danieluusitalo.com/gallery.html): talks, panels and events, with dates and places
+
+## Other languages
+
+- [Suomeksi](https://danieluusitalo.com/fi/): short profile in Finnish
+- [På svenska](https://danieluusitalo.com/sv/): short profile in Swedish
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/danieljpuusitalo)
+- [GitHub](https://github.com/danieljpuusitalo)
+- [Medium](https://medium.com/@danieljpuusitalo)
+- [X](https://x.com/Daniel_Uusitalo)

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.17.0 - 2026-12-22 "link previews"
+
+Each companion page now has its own share image. A link to the writing archive, press kit, photo archive or the Finnish and Swedish pages shows that page's title and a photo, instead of the homepage image. The images live in `og/` and are drawn from `tools/og-cards.html`.
+
+New `llms.txt`, a short plain-text guide to the site for AI crawlers. New `tools/indexnow.mjs` and its key file, which tell Bing and other IndexNow engines when a page changes.
+
+The README is now a short profile, because GitHub shows it on the account page. The site documentation moved to `docs/SITE.md` and lost its outdated parts. No change to visible page text or structured data.
+
 ## v0.16.0 - 2026-12-22 "på svenska, suomeksi"
 
 Two new pages: a short profile in Finnish at `/fi/` and in Swedish at `/sv/`. Both describe the same Person as the homepage, and all three pages name each other through `hreflang`. The homepage footer gains a small EN / FI / SV row beside the version number.
