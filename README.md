@@ -7,10 +7,10 @@ Daniel Uusitalo is a venture capitalist at 4impact capital, where he invests in 
 ## Public Projects
 
 - **[Sifter](https://github.com/danieljpuusitalo/sifter)**: Chrome extension that hides the sponsored posts and promoted results ad blockers miss. [Chrome Web Store](https://chromewebstore.google.com/detail/sifter/bjmipjakmbcipmioiiboacddkjmbjfck?hl=en)
-- **[Equity Cockpit](https://github.com/danieljpuusitalo/equity-cockpit)**: personal portfolio monitor that alerts only when a broker export, live prices and a written decision log disagree, or something changed.
+- **[Equity Cockpit](https://github.com/danieljpuusitalo/equity-cockpit)**: personal portfolio monitor that helps me keep track of a broad investment portfolio. Analysis / logs for records of decisions + live prices.
 - **[FloatNote](https://github.com/danieljpuusitalo/FloatNote)**: always-on-top to-do app for Windows.
 - **[Nexus](https://github.com/danieljpuusitalo/nexus)**: record layer over meeting notetakers, organised by person, with a ledger of commitments made and owed. In development.
-- **[HuurHel](https://www.huurhel.nl/)**: reviews of Dutch rental properties, searchable by address.
+- **[HuurHel](https://www.huurhel.nl/)**: reviews of Dutch rental properties, searchable by address, database system experiment.
 
 ## Selected writing
 
