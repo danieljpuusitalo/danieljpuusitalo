@@ -4,7 +4,7 @@ Daniel Uusitalo is a venture capitalist at 4impact capital, where he invests in 
 
 [danieluusitalo.com](https://danieluusitalo.com) | [Writing](https://danieluusitalo.com/writing.html) | [Press kit](https://danieluusitalo.com/press-kit.html) | [LinkedIn](https://www.linkedin.com/in/danieljpuusitalo) | [X](https://x.com/Daniel_Uusitalo) | [Medium](https://medium.com/@danieljpuusitalo)
 
-## Projects
+## Public Projects
 
 - **[Sifter](https://github.com/danieljpuusitalo/sifter)**: Chrome extension that hides the sponsored posts and promoted results ad blockers miss. [Chrome Web Store](https://chromewebstore.google.com/detail/sifter/bjmipjakmbcipmioiiboacddkjmbjfck?hl=en)
 - **[Equity Cockpit](https://github.com/danieljpuusitalo/equity-cockpit)**: personal portfolio monitor that alerts only when a broker export, live prices and a written decision log disagree, or something changed.
