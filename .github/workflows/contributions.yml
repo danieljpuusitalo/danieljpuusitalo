@@ -59,7 +59,7 @@ jobs:
         run: node tools/build-contributions.mjs --check
 
       - name: Verify the hand-run generators did not drift
-        # Not blocking. These three have nothing to do with the heatmap, and
+        # Not blocking. These have nothing to do with the heatmap, and
         # unrelated drift must not be allowed to freeze the card — but it
         # should still be visible in the log.
         continue-on-error: true
@@ -67,6 +67,7 @@ jobs:
           node tools/build-writing.mjs --check
           node tools/build-gallery.mjs --check
           node tools/build-projects.mjs --check
+          node tools/build-sitemap.mjs --check
 
       - name: Verify what crawlers read did not regress
         # Not blocking, for the same reason. The guard ignores the GEN:CONTRIB

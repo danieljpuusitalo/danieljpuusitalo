@@ -1,6 +1,6 @@
 # CLAUDE.md — danieljpuusitalo personal site
 
-Personal website of Daniel Uusitalo — venture capitalist at 4impact capital, The Hague (Investor; leads Nordic sourcing; writes publicly). Hand-written static site, currently v0.15.4. Hosted on GitHub Pages, served at the custom domain **https://danieluusitalo.com/** (the `danieljpuusitalo.github.io/danieljpuusitalo/` URL now 301-redirects here).
+Personal website of Daniel Uusitalo — venture capitalist at 4impact capital, The Hague (Investor; leads Nordic sourcing; writes publicly). Hand-written static site, currently v0.15.5. Hosted on GitHub Pages, served at the custom domain **https://danieluusitalo.com/** (the `danieljpuusitalo.github.io/danieljpuusitalo/` URL now 301-redirects here).
 
 ## Positioning — non-negotiables
 
@@ -26,7 +26,7 @@ Identity-facing copy leads **person-first**, not employer-first.
 - **One file — a preference, not a commandment.** Everything lives in `index.html`: CSS, HTML, JS, data. No frameworks, no bundler, no npm. External dependencies at runtime: Google Fonts (Inter Tight + JetBrains Mono), GoatCounter analytics, and the public GitHub API for the commit log and the live project cards.
 
   **Daniel's own framing (2026-09-08): "the one file no build step thing is more of a marketing gimmick as part of this website — it is not a hard rule if it makes sense to improve the website in ways the principle does not align with, as long as the website continues to be easy to maintain and add to."** So the real test is **maintainability, not purity**. Don't refuse a genuine improvement to protect the slogan; do refuse anything that makes adding an article, event or project harder than editing an array. React, Tailwind and a full SSG remain off the table unless Daniel asks — those fail the maintainability test, not the slogan test.
-- **`tools/` holds hand-run maintenance scripts, not a build pipeline.** Five generators, all zero-dependency, all sharing `tools/lib.mjs`, all supporting `--check`:
+- **`tools/` holds hand-run maintenance scripts, not a build pipeline.** Six generators, all zero-dependency, all sharing `tools/lib.mjs`, all supporting `--check`:
 
   | Script | Reads | Writes |
   |---|---|---|
@@ -35,6 +35,9 @@ Identity-facing copy leads **person-first**, not employer-first.
   | `build-projects.mjs` | `BUILDS` | the static mirror inside `index.html`'s `#builds-grid` |
   | `build-contributions.mjs` | github.com/users/:u/contributions (network) | the contribution card inside `index.html`'s `#gh-card` |
   | `build-css.mjs` | `tools/base.css` | the `GEN:BASECSS` style block in all five pages (index gets the whole file; the four companions get everything above the `END TOKENS` line: the tokens, the wire row and the shared base) |
+  | `build-sitemap.mjs` | the four pages in `sitemap.xml` | the `<lastmod>` dates in `sitemap.xml` + `tools/sitemap-dates.json` |
+
+  `build-sitemap.mjs` (added in v0.15.5) **runs last, after the others.** It fingerprints each page's text, links, images, title, description and JSON-LD, plus the `WRITING`, `EVENTS` and `BUILDS` arrays for the homepage, and moves a page's `<lastmod>` to today only when that fingerprint moves. Styles, scripts, icons, the version strings and the heatmap do not count. Never type a `<lastmod>` by hand: Google ignores the dates once they prove unreliable, and hand-typed ones had gone stale on three of the four pages.
 
   `build-css.mjs` (added in v0.14) is pure like the first three, and its `--check` demands byte equality the same way.
 
@@ -42,7 +45,7 @@ Identity-facing copy leads **person-first**, not employer-first.
 
   Because the first three demand byte equality, **line endings are load-bearing**, and `.gitattributes` pins every text file to LF on checkout. Do not remove it. Without it, Windows checks `index.html` out as CRLF while the generators join their markup with LF, and `build-projects.mjs --check` reports drift on a clean tree with nothing to fix — a check that fails when it should pass is worse than no check, because the next person learns to run it and shrug. CI runs on Linux and never saw it, so the local check was the one lying. Found and fixed 2026-09-19.
 
-  The site still deploys as plain static files with nothing to compile. Don't add a `package.json` or a watcher — the value is that a human runs one command and can read the diff. **Run all five `--check`s before calling any content change done.**
+  The site still deploys as plain static files with nothing to compile. Don't add a `package.json` or a watcher — the value is that a human runs one command and can read the diff. **Run all six `--check`s before calling any content change done.**
 
   ⚠️ **GitHub disables a scheduled workflow after 60 days without repository activity, and the job's own bot commits do not count** — only a human push does. GitHub emails before it happens. If the card ever goes quiet for weeks, check the Actions tab for a disabled schedule before assuming the script broke; the fix is the "Enable workflow" button, and any real commit resets the clock. For this repo it is mostly theoretical, since 60 untouched days would make the whole site stale anyway.
 
@@ -69,11 +72,14 @@ Identity-facing copy leads **person-first**, not employer-first.
 |------|---------|
 | `index.html` | The entire site: CSS + HTML + JS + data. The projects cards inside `#builds-grid` are **generated** — do not hand-edit inside the `<!-- GEN:BUILDS -->` markers |
 | `writing.html` | Crawlable writing archive — **generated** from `WRITING`, do not hand-edit inside the `<!-- GEN:… -->` markers |
-| `tools/lib.mjs` | Shared helpers for all five generators: `readArray`, `dkey`, `esc`, `isoDate`, `jpegSize`, `splice`, `die`. No deps. |
+| `tools/lib.mjs` | Shared helpers for the generators: `readArray`, `dkey`, `esc`, `isoDate`, `jpegSize`, `splice`, `die`. No deps. |
 | `tools/build-writing.mjs` | Regenerates `writing.html` from `WRITING`. Run by hand, not a build step. Zero deps. |
 | `tools/build-gallery.mjs` | Regenerates `gallery.html` + `sitemap.xml`'s image block from `EVENTS`, plus the `GEN:PHOTODIMS` block in `index.html`: each event photo's real pixel size, read from the file, which the engine puts on the `<img>`s it renders as `width`/`height`. Validates hard: missing fields, malformed `k`, duplicate slugs, stub alts, missing files, **orphan photos**. |
 | `tools/build-projects.mjs` | Regenerates the static projects mirror inside `index.html` from `BUILDS`. |
 | `tools/build-contributions.mjs` | Re-snapshots the GitHub contribution heatmap into `index.html`'s `#gh-card`. The only generator that hits the network. Validates GitHub's headline total against its own per-day sum, then reconciles each day against the commits API and takes the higher of the two. Refuses to write a number it cannot reconcile. |
+| `tools/build-sitemap.mjs` | Keeps each `<lastmod>` in `sitemap.xml` equal to the day that page's content last changed. Run it last. |
+| `tools/sitemap-dates.json` | The fingerprint and date behind each `<lastmod>`. **Generated**, do not hand-edit. |
+| `favicon.ico`, `favicon.png` | The site icon at 16/32/48 and 192px, linked from all five pages. Real files, not a `data:` SVG: Google's favicon docs do not list SVG, and search showed a generic globe while the icon was one. Keep the URLs stable. |
 | `press-kit.html` | Standalone press kit page (linked from footer) |
 | `404.html` | Custom 404 page |
 | `og.png` | Open Graph image (1200×630) |
@@ -248,7 +254,7 @@ LinkedIn `/in/danieljpuusitalo`, GitHub `danieljpuusitalo`, Medium `@danieljpuus
 
 ## Verification before calling anything done
 
-Run all five drift checks — they are the cheap half and they catch the failure nobody notices, a mirror quietly going stale:
+Run all six drift checks — they are the cheap half and they catch the failure nobody notices, a mirror quietly going stale:
 
 ```
 node tools/build-writing.mjs       --check
@@ -256,6 +262,7 @@ node tools/build-gallery.mjs      --check
 node tools/build-projects.mjs     --check
 node tools/build-contributions.mjs --check
 node tools/build-css.mjs          --check
+node tools/build-sitemap.mjs      --check
 node tools/check-entity.mjs
 ```
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.15.5 - 2026-12-22 "a face in search"
+
+The site icon is now a real file. It was an SVG written into each page as a `data:` link, a format Google's favicon docs do not list, and search results showed a generic globe beside every page. The same drawing now ships as `favicon.ico` (16, 32, 48) and `favicon.png` (192), linked from all five pages.
+
+The sitemap dates are now derived instead of typed. Three of the four had gone stale. `tools/build-sitemap.mjs` fingerprints what a crawler reads on each page and moves its `<lastmod>` only when that changes; `--check` fails if a page moved and its date did not. The starting dates come from running the same fingerprint back through the git history.
+
+No change to any visible text, photo, heading or structured data.
+
 ## v0.15.4 - 2026-12-22 "five VCs"
 
 Content-only release. The writing archive gains Impact Loop’s "More deals, fewer hires, real concerns: Five VCs on how AI is changing the investing game" (22 December 2026). It is filed as QUOTED because it is a roundup of five investors, so it sits under Interviews & commentary and emits `about`, not `author`. It takes the LATEST badge and the first ticker slot. The `sitemap.xml` `lastmod` for `writing.html` and the footer deploy date move with it.
