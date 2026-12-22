@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.15.4 - 2026-12-22 "five VCs"
+
+Content-only release. The writing archive gains Impact Loop’s "More deals, fewer hires, real concerns: Five VCs on how AI is changing the investing game" (22 December 2026). It is filed as QUOTED because it is a roundup of five investors, so it sits under Interviews & commentary and emits `about`, not `author`. It takes the LATEST badge and the first ticker slot. The `sitemap.xml` `lastmod` for `writing.html` and the footer deploy date move with it.
+
 ## v0.15.3 - 2026-12-06 "on the edge"
 
 Behaviour fix. Nothing a crawler reads changed.

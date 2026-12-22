@@ -1,6 +1,6 @@
 # CLAUDE.md — danieljpuusitalo personal site
 
-Personal website of Daniel Uusitalo — venture capitalist at 4impact capital, The Hague (Investor; leads Nordic sourcing; writes publicly). Hand-written static site, currently v0.15.3. Hosted on GitHub Pages, served at the custom domain **https://danieluusitalo.com/** (the `danieljpuusitalo.github.io/danieljpuusitalo/` URL now 301-redirects here).
+Personal website of Daniel Uusitalo — venture capitalist at 4impact capital, The Hague (Investor; leads Nordic sourcing; writes publicly). Hand-written static site, currently v0.15.4. Hosted on GitHub Pages, served at the custom domain **https://danieluusitalo.com/** (the `danieljpuusitalo.github.io/danieljpuusitalo/` URL now 301-redirects here).
 
 ## Positioning — non-negotiables
 
@@ -186,6 +186,8 @@ The archive anchor for a pic is `slug` for the first one and `slug-N` for the re
 - **Add an article**: ONE edit, then one command.
   1. Prepend one object to `WRITING` in `index.html` (`d`, `src`, `type`, `title`, `url`; optional `note`, `lang`, `offline`). Newest first; index 0 gets the LATEST badge. Filter chips and ticker update automatically.
   2. Run `node tools/build-writing.mjs` to regenerate `writing.html`.
+
+  **Do not add a `note` to a new entry by default** (Daniel, 2026-12-22). It shows only on `writing.html`, is not in the schema and carries no meaningful SEO value; quoted and interview rows already get their type printed automatically. Only some older rows have one. If notes are ever revisited, it is all or nothing: every entry gets one or none does. Until then leave the existing ones alone. `note` is still right for housekeeping facts such as `"German"`.
 
   `WRITING` is the **single source of truth** for both the homepage wire and the crawlable archive. Never hand-edit `writing.html`'s rows or JSON-LD — the generator overwrites everything between the `<!-- GEN:… -->` markers. Prose outside the markers (intro, headings, styles) is safe to edit by hand.
 
