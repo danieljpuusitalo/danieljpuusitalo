@@ -10,7 +10,7 @@
    Four kinds of assertion:
 
      FIXED      must equal tools/entity-baseline.json: the index @graph,
-                press-kit JSON-LD, head meta on all five pages, every
+                press-kit JSON-LD, head meta on all seven pages, every
                 h1, the index and writing h2s, the bio <img>s, the hero
                 one-liner, the sitemap <loc> set, and the canonical bio
                 in every place it has to appear byte-identical.
@@ -48,7 +48,7 @@ const REPO = join(TOOLS, '..');
 const BASELINE = join(TOOLS, 'entity-baseline.json');
 const SITE = 'https://danieluusitalo.com';
 const PERSON = `${SITE}/#person`;
-const PAGES = ['index.html', 'writing.html', 'gallery.html', 'press-kit.html', '404.html'];
+const PAGES = ['index.html', 'writing.html', 'gallery.html', 'press-kit.html', '404.html', 'fi/index.html', 'sv/index.html'];
 
 const argv = process.argv.slice(2);
 const WRITE = argv.includes('--write-baseline');
@@ -475,6 +475,20 @@ for (const f of Object.keys(base.h2)) same('fixed', `${f} h2`, base.h2[f], now.h
 same('fixed', 'index.html bio <img>', base.bioImages, now.bioImages);
 same('fixed', 'index.html hero one-liner', base.heroLede, now.heroLede);
 same('fixed', 'sitemap.xml <loc>', base.sitemapLocs, now.sitemapLocs);
+
+/* The language versions must all name each other: Google ignores an
+   hreflang that the other page does not return. */
+{
+  const want = { en: `${SITE}/`, fi: `${SITE}/fi/`, sv: `${SITE}/sv/`, 'x-default': `${SITE}/` };
+  for (const [lang, f] of [['en', 'index.html'], ['fi', 'fi/index.html'], ['sv', 'sv/index.html']]) {
+    const got = {};
+    for (const { a } of openTags(dom[f], 'link')) if (a.rel === 'alternate' && a.hreflang) got[a.hreflang] = a.href;
+    same('fixed', `${f} hreflang`, want, got);
+    const html = [...openTags(dom[f], 'html')][0];
+    expect(html && html.a.lang === lang, 'fixed', `${f}: <html lang> should be "${lang}"`);
+    expect(now.pages[f].meta.canonical === want[lang], 'fixed', `${f}: canonical should be ${want[lang]}`);
+  }
+}
 
 /* Explicit width/height must be the file's real size, or the box the
    browser reserves is a lie and the layout shifts as the photo lands. */

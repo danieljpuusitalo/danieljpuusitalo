@@ -140,6 +140,62 @@
       "h1": [
         "[ FRAME NOT FOUND ]"
       ]
+    },
+    "fi/index.html": {
+      "meta": {
+        "canonical": "https://danieluusitalo.com/fi/",
+        "description": "Daniel Uusitalo on pääomasijoittaja 4impact capital -nimisessä rahastossa, jossa hän sijoittaa varhaisen vaiheen eurooppalaisiin ohjelmistoyrityksiin Pohjoismaissa, DACH-alueella ja Benelux-maissa.",
+        "og:description": "Daniel Uusitalo on pääomasijoittaja 4impact capital -nimisessä rahastossa, jossa hän sijoittaa varhaisen vaiheen eurooppalaisiin ohjelmistoyrityksiin Pohjoismaissa, DACH-alueella ja Benelux-maissa.",
+        "og:image": "https://danieluusitalo.com/og.png",
+        "og:image:alt": "Daniel Uusitalo",
+        "og:image:height": "630",
+        "og:image:width": "1200",
+        "og:locale": "fi_FI",
+        "og:site_name": "Daniel Uusitalo",
+        "og:title": "Daniel Uusitalo / Sijoittaja, 4impact capital",
+        "og:type": "website",
+        "og:url": "https://danieluusitalo.com/fi/",
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "title": "Daniel Uusitalo / Sijoittaja, 4impact capital",
+        "twitter:card": "summary_large_image",
+        "twitter:creator": "@Daniel_Uusitalo",
+        "twitter:description": "Daniel Uusitalo on pääomasijoittaja 4impact capital -nimisessä rahastossa, jossa hän sijoittaa varhaisen vaiheen eurooppalaisiin ohjelmistoyrityksiin Pohjoismaissa, DACH-alueella ja Benelux-maissa.",
+        "twitter:image": "https://danieluusitalo.com/og.png",
+        "twitter:image:alt": "Daniel Uusitalo",
+        "twitter:site": "@Daniel_Uusitalo",
+        "twitter:title": "Daniel Uusitalo / Sijoittaja, 4impact capital"
+      },
+      "h1": [
+        "Daniel Uusitalo"
+      ]
+    },
+    "sv/index.html": {
+      "meta": {
+        "canonical": "https://danieluusitalo.com/sv/",
+        "description": "Daniel Uusitalo är investerare på riskkapitalbolaget 4impact capital, där han fokuserar på europeiska softwarebolag i tidig fas i Norden, DACH och Benelux.",
+        "og:description": "Daniel Uusitalo är investerare på riskkapitalbolaget 4impact capital, där han fokuserar på europeiska softwarebolag i tidig fas i Norden, DACH och Benelux.",
+        "og:image": "https://danieluusitalo.com/og.png",
+        "og:image:alt": "Daniel Uusitalo",
+        "og:image:height": "630",
+        "og:image:width": "1200",
+        "og:locale": "sv_SE",
+        "og:site_name": "Daniel Uusitalo",
+        "og:title": "Daniel Uusitalo / Investerare, 4impact capital",
+        "og:type": "website",
+        "og:url": "https://danieluusitalo.com/sv/",
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "title": "Daniel Uusitalo / Investerare, 4impact capital",
+        "twitter:card": "summary_large_image",
+        "twitter:creator": "@Daniel_Uusitalo",
+        "twitter:description": "Daniel Uusitalo är investerare på riskkapitalbolaget 4impact capital, där han fokuserar på europeiska softwarebolag i tidig fas i Norden, DACH och Benelux.",
+        "twitter:image": "https://danieluusitalo.com/og.png",
+        "twitter:image:alt": "Daniel Uusitalo",
+        "twitter:site": "@Daniel_Uusitalo",
+        "twitter:title": "Daniel Uusitalo / Investerare, 4impact capital"
+      },
+      "h1": [
+        "Daniel Uusitalo"
+      ]
     }
   },
   "h2": {
@@ -382,8 +438,10 @@
   "heroLede": "Venture capitalist at 4impact capital, based in The Hague. Personal library for work, experiences and projects. Always on the lookout for interesting people.",
   "sitemapLocs": [
     "https://danieluusitalo.com/",
+    "https://danieluusitalo.com/fi/",
     "https://danieluusitalo.com/gallery.html",
     "https://danieluusitalo.com/press-kit.html",
+    "https://danieluusitalo.com/sv/",
     "https://danieluusitalo.com/writing.html"
   ],
   "monotonic": {
@@ -395,6 +453,7 @@
       "https://danieluusitalo.com/#primaryimage",
       "https://danieluusitalo.com/#webpage",
       "https://danieluusitalo.com/#website",
+      "https://danieluusitalo.com/fi/#webpage",
       "https://danieluusitalo.com/gallery.html#webpage",
       "https://danieluusitalo.com/photos/abbey-road-studios-hackathon-london-2020.jpg",
       "https://danieluusitalo.com/photos/bio-techarena.jpg",
@@ -423,12 +482,15 @@
       "https://danieluusitalo.com/photos/startup-tampere-showcase-2024-audience.jpg",
       "https://danieluusitalo.com/photos/startup-tampere-showcase-2024.jpg",
       "https://danieluusitalo.com/press-kit.html#webpage",
+      "https://danieluusitalo.com/sv/#webpage",
       "https://danieluusitalo.com/writing.html#authored",
       "https://danieluusitalo.com/writing.html#webpage",
       "https://financialtechtimes.com/avoiding-common-pitfalls-in-impact-investing-expert-advice/",
       "https://geekroom.al/en/tech/How-is-the-Balkans%27-new-ambition-developing-beyond-borders/",
       "https://impactloop.com/article/eu-inc-collides-with-reality-of-european-politics-it-s-going-in-the-wrong-direction",
       "https://impactloop.com/article/eu-inc-proposal-gets-mixed-reactions-from-impact-investors-on-paper-this-looks-great",
+      "https://impactloop.com/article/five-vcs-open-up-on-how-ai-is-reshaping-their-teams-for-better-or-worse",
+      "https://impactloop.com/article/vc-s-react-to-jensen-huang-drama-plenty-of-lessons-for-early-stage-startups",
       "https://medium.com/@danieljpuusitalo/12-months-in-vc-eaab957cd79e",
       "https://medium.com/@danieljpuusitalo/24-months-in-vc-minus-a-few-116233de85eb",
       "https://medium.com/@danieljpuusitalo/from-davos-with-love-66f879d1ca0b",
@@ -437,6 +499,7 @@
       "https://platform6.fi/article/attracting-international-capital-in-the-new-nordics/",
       "https://techround.co.uk/news/gcse-results-day-what-is-the-most-valuable-thing-a-16-year-old-can-do-with-ai-right-now/",
       "https://thedropconf.com/ripples/summaries/the-electric-stack-who-wins",
+      "https://www.aalto.fi/en/news/alum-daniel-uusitalo-my-journey-has-taken-me-from-aalto-to-the-hague-into-the-world-of-impact",
       "https://www.businessinsider.com/golf-popularity-boom-etiquette-clash-2026-9",
       "https://www.impactloop.com/artikel/daniel-uusitalo-is-scouting-for-nordic-energy-tech-startups-these-6-are-on-his-radar",
       "https://www.impactloop.com/artikel/humble-nordic-founders-are-finally-getting-bolder-now-they-need-to-stay-that-way",
@@ -459,6 +522,8 @@
       "https://danieluusitalo.com/#primaryimage",
       "https://danieluusitalo.com/#webpage",
       "https://danieluusitalo.com/#website",
+      "https://danieluusitalo.com/fi/",
+      "https://danieluusitalo.com/fi/#webpage",
       "https://danieluusitalo.com/gallery.html",
       "https://danieluusitalo.com/gallery.html#abbey-road-hackathon-2020",
       "https://danieluusitalo.com/gallery.html#antler-helsinki-pitch-2024",
@@ -516,6 +581,8 @@
       "https://danieluusitalo.com/photos/startup-tampere-showcase-2024.jpg",
       "https://danieluusitalo.com/press-kit.html",
       "https://danieluusitalo.com/press-kit.html#webpage",
+      "https://danieluusitalo.com/sv/",
+      "https://danieluusitalo.com/sv/#webpage",
       "https://danieluusitalo.com/writing.html",
       "https://danieluusitalo.com/writing.html#authored",
       "https://danieluusitalo.com/writing.html#webpage",
@@ -524,6 +591,8 @@
       "https://github.com/danieljpuusitalo",
       "https://impactloop.com/article/eu-inc-collides-with-reality-of-european-politics-it-s-going-in-the-wrong-direction",
       "https://impactloop.com/article/eu-inc-proposal-gets-mixed-reactions-from-impact-investors-on-paper-this-looks-great",
+      "https://impactloop.com/article/five-vcs-open-up-on-how-ai-is-reshaping-their-teams-for-better-or-worse",
+      "https://impactloop.com/article/vc-s-react-to-jensen-huang-drama-plenty-of-lessons-for-early-stage-startups",
       "https://impactloop.com/author/daniel-uusitalo",
       "https://medium.com/@danieljpuusitalo",
       "https://medium.com/@danieljpuusitalo/12-months-in-vc-eaab957cd79e",
@@ -541,6 +610,7 @@
       "https://theorg.com/org/4impact-capital/person/daniel-uusitalo",
       "https://www.4impact.vc/",
       "https://www.aalto.fi",
+      "https://www.aalto.fi/en/news/alum-daniel-uusitalo-my-journey-has-taken-me-from-aalto-to-the-hague-into-the-world-of-impact",
       "https://www.brunel.ac.uk",
       "https://www.businessinsider.com/golf-popularity-boom-etiquette-clash-2026-9",
       "https://www.crunchbase.com/organization/4impact",

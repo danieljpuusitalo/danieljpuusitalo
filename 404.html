@@ -37,7 +37,7 @@
 /* ═══ BASE · tokens + shared base ════════════════════════════════════
    Source of truth for the design system. tools/build-css.mjs copies it
    into every page between the GEN:BASECSS markers: index.html gets the
-   whole file, the other four pages get everything above the END TOKENS
+   whole file, the other six pages get everything above the END TOKENS
    line (the tokens, the wire row, and the shared base: reset, page
    chrome, layout and the photo treatment). Edit
    here, then run: node tools/build-css.mjs
@@ -231,7 +231,7 @@ html.js .wrow:not(.on){opacity:0;transform:translateY(10px)}
 }
 /* ═══ SHARED BASE · every page ═══════════════════════════════════════
    Reset, page chrome, the 12-column layout and the photo treatment.
-   Above the cut, so the four companion pages share them with
+   Above the cut, so the six companion pages share them with
    index.html. Nothing here starts hidden: the companions never set
    html.js, so a gated start state would never be released there. */
 *{margin:0;padding:0;box-sizing:border-box}

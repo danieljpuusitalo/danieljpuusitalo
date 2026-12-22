@@ -1,6 +1,6 @@
 # CLAUDE.md — danieljpuusitalo personal site
 
-Personal website of Daniel Uusitalo — venture capitalist at 4impact capital, The Hague (Investor; leads Nordic sourcing; writes publicly). Hand-written static site, currently v0.15.5. Hosted on GitHub Pages, served at the custom domain **https://danieluusitalo.com/** (the `danieljpuusitalo.github.io/danieljpuusitalo/` URL now 301-redirects here).
+Personal website of Daniel Uusitalo — venture capitalist at 4impact capital, The Hague (Investor; leads Nordic sourcing; writes publicly). Hand-written static site, currently v0.16.0. Hosted on GitHub Pages, served at the custom domain **https://danieluusitalo.com/** (the `danieljpuusitalo.github.io/danieljpuusitalo/` URL now 301-redirects here).
 
 ## Positioning — non-negotiables
 
@@ -34,8 +34,8 @@ Identity-facing copy leads **person-first**, not employer-first.
   | `build-gallery.mjs` | `EVENTS` | `gallery.html` + `sitemap.xml` + the `GEN:PHOTODIMS` photo sizes inside `index.html` |
   | `build-projects.mjs` | `BUILDS` | the static mirror inside `index.html`'s `#builds-grid` |
   | `build-contributions.mjs` | github.com/users/:u/contributions (network) | the contribution card inside `index.html`'s `#gh-card` |
-  | `build-css.mjs` | `tools/base.css` | the `GEN:BASECSS` style block in all five pages (index gets the whole file; the four companions get everything above the `END TOKENS` line: the tokens, the wire row and the shared base) |
-  | `build-sitemap.mjs` | the four pages in `sitemap.xml` | the `<lastmod>` dates in `sitemap.xml` + `tools/sitemap-dates.json` |
+  | `build-css.mjs` | `tools/base.css` | the `GEN:BASECSS` style block in all seven pages (index gets the whole file; the six others get everything above the `END TOKENS` line: the tokens, the wire row and the shared base) |
+  | `build-sitemap.mjs` | the six pages in `sitemap.xml` | the `<lastmod>` dates in `sitemap.xml` + `tools/sitemap-dates.json` |
 
   `build-sitemap.mjs` (added in v0.15.5) **runs last, after the others.** It fingerprints each page's text, links, images, title, description and JSON-LD, plus the `WRITING`, `EVENTS` and `BUILDS` arrays for the homepage, and moves a page's `<lastmod>` to today only when that fingerprint moves. Styles, scripts, icons, the version strings and the heatmap do not count. Never type a `<lastmod>` by hand: Google ignores the dates once they prove unreliable, and hand-typed ones had gone stale on three of the four pages.
 
@@ -52,6 +52,7 @@ Identity-facing copy leads **person-first**, not employer-first.
   **The one automated exception, added 2026-09-19 at Daniel's request:** `.github/workflows/contributions.yml` runs `build-contributions.mjs` on a schedule and commits the result. It earns the exception because it is the only generator whose input is not in the repo — writing, gallery and projects are pure functions of arrays a human edits, so a human should run them and read the diff, and that rule is unchanged for all three. The heatmap's input is Daniel's own activity, which moves without anyone touching a file, so leaving it to memory guarantees a stale card. **Don't generalise this into a build pipeline.** If you are about to automate a generator whose input lives in `index.html`, the answer is no.
 - **Client-rendered panels need static mirrors.** Every dynamic section renders inside two nested `display:none` containers, so a crawler that doesn't execute JS sees nothing. Googlebot renders JS; the OpenAI, Anthropic and Perplexity crawlers do not. Four surfaces are therefore mirrored: writing → `writing.html`, events/photos → `gallery.html`, projects → generated HTML inside `#builds-grid` that the renderer overwrites on load, and the contribution heatmap → generated HTML inside `#gh-card`, which since v0.12.0 has no client render at all. The commit-log feedbox is the one that is still JS-only, by design: it is a live log, not content. **If you add another client-rendered content section, it needs a mirror too** — otherwise it is invisible to everything except Google.
 - **Companion pages (four):** `writing.html` (generated writing archive), `press-kit.html` (headshot downloads, bios, speaking topics), `gallery.html` (photo archive), `404.html` (custom error page). All four share the same design language and favicon, and since v0.14 the same base CSS as the index: top bar, page title, 12-column grid, footer, skip link and photo treatment. A rule two pages need goes in `tools/base.css` above the cut; a companion page's own `<style>` is for what is particular to it.
+- **Language pages (two):** `fi/index.html` and `sv/index.html`, short hand-written profiles in Finnish and Swedish. They reuse the homepage's Person `@id`, share one `<style>` (change both together), and are linked from the EN / FI / SV row in the homepage footer and by `hreflang` in all three heads; `check-entity.mjs` fails if those stop matching. When the English bio changes, change these too. In Finnish, never inflect an English name: write "4impact capital -nimisessä rahastossa", not "4impact capitalissa".
 - **Strictly black & white.** All colors come from the CSS tokens in `tools/base.css` (`--bg #0a0a0a`, `--fg #f4f4f1`, `--text`, `--dim`, `--faint`, `--line`, `--line-strong`, `--card`). Never add a hue. Photos are forced to B/W via CSS filters — never bypass this.
 - **Design tokens live in `tools/base.css`, not in the pages.** Edit that file, then run `node tools/build-css.mjs` to copy it into each page's `GEN:BASECSS` block; never hand-edit inside that block. Type, spacing, tracking, line-height, z-index and motion all come from tokens: use the `--t-*` sizes, the `--s1`..`--s8` spacing steps (4/8/12/16/24/32/48/72) and `--tr-*` / `--lh-*`, and add a token before adding a new literal.
 - **11px (`--t-cap`) is a hard floor for text, on every page, at every breakpoint and in print.** Nothing renders smaller. If something feels like it wants 9 or 10px, it wants less text or more letter-spacing, not a smaller size.
@@ -79,7 +80,7 @@ Identity-facing copy leads **person-first**, not employer-first.
 | `tools/build-contributions.mjs` | Re-snapshots the GitHub contribution heatmap into `index.html`'s `#gh-card`. The only generator that hits the network. Validates GitHub's headline total against its own per-day sum, then reconciles each day against the commits API and takes the higher of the two. Refuses to write a number it cannot reconcile. |
 | `tools/build-sitemap.mjs` | Keeps each `<lastmod>` in `sitemap.xml` equal to the day that page's content last changed. Run it last. |
 | `tools/sitemap-dates.json` | The fingerprint and date behind each `<lastmod>`. **Generated**, do not hand-edit. |
-| `favicon.ico`, `favicon.png` | The site icon at 16/32/48 and 192px, linked from all five pages. Real files, not a `data:` SVG: Google's favicon docs do not list SVG, and search showed a generic globe while the icon was one. Keep the URLs stable. |
+| `favicon.ico`, `favicon.png` | The site icon at 16/32/48 and 192px, linked from all seven pages. Real files, not a `data:` SVG: Google's favicon docs do not list SVG, and search showed a generic globe while the icon was one. Keep the URLs stable. |
 | `press-kit.html` | Standalone press kit page (linked from footer) |
 | `404.html` | Custom 404 page |
 | `og.png` | Open Graph image (1200×630) |
@@ -246,7 +247,7 @@ Concise, data-anchored, Nordic-humility-with-an-edge. No self-aggrandizing first
 
 ## Analytics
 
-Cookieless GoatCounter analytics is live (`danieluusitalo.goatcounter.com`), wired into all five HTML files (`index.html`, `writing.html`, `press-kit.html`, `gallery.html`, `404.html`). Footer copy updated to "no cookies".
+Cookieless GoatCounter analytics is live (`danieluusitalo.goatcounter.com`), wired into all seven HTML files (`index.html`, `writing.html`, `press-kit.html`, `gallery.html`, `404.html`, `fi/index.html`, `sv/index.html`). Footer copy updated to "no cookies".
 
 ## Facts already verified (don't re-research)
 

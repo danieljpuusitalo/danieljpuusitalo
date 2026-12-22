@@ -85,7 +85,7 @@ function main() {
   const after = before.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
     const loc = (block.match(/<loc>([^<]*)<\/loc>/) || [])[1];
     if (!loc || !loc.startsWith(SITE)) die(`sitemap.xml: unexpected <loc> ${loc}.`);
-    const page = loc.slice(SITE.length) || 'index.html';
+    const page = loc.slice(SITE.length).replace(/(^|\/)$/, '$1index.html');   // fi/ -> fi/index.html
     if (!existsSync(join(ROOT, page))) die(`sitemap.xml lists ${loc}, but ${page} does not exist.`);
     const was = block.match(/<lastmod>([^<]*)<\/lastmod>/);
     if (!was) die(`sitemap.xml: ${loc} has no <lastmod>.`);

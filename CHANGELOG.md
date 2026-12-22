@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.16.0 - 2026-12-22 "på svenska, suomeksi"
+
+Two new pages: a short profile in Finnish at `/fi/` and in Swedish at `/sv/`. Both describe the same Person as the homepage, and all three pages name each other through `hreflang`. The homepage footer gains a small EN / FI / SV row beside the version number.
+
+`check-entity.mjs` now covers the two pages and fails if the language links stop matching. `build-css.mjs` and `build-sitemap.mjs` cover them too. No change to the English bio or the homepage's structured data.
+
 ## v0.15.5 - 2026-12-22 "a face in search"
 
 The site icon is now a real file. It was an SVG written into each page as a `data:` link, a format Google's favicon docs do not list, and search results showed a generic globe beside every page. The same drawing now ships as `favicon.ico` (16, 32, 48) and `favicon.png` (192), linked from all five pages.

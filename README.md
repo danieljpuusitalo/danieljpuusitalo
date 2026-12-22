@@ -6,7 +6,7 @@ Black & white editorial identity, cursor-reactive halftone field, viewfinder cur
 
 ## Structure
 
-`index.html` holds the whole main page: CSS, HTML, JS and data in a single file. Alongside it sit four companion pages:
+`index.html` holds the whole main page: CSS, HTML, JS and data in a single file. Alongside it sit six companion pages:
 
 | File | Purpose |
 |------|---------|
@@ -15,6 +15,7 @@ Black & white editorial identity, cursor-reactive halftone field, viewfinder cur
 | `press-kit.html` | Press kit: headshots, bios, speaking topics |
 | `gallery.html` | Photo archive |
 | `404.html` | Custom error page |
+| `fi/index.html`, `sv/index.html` | Short profile in Finnish and Swedish |
 
 ## Run locally
 

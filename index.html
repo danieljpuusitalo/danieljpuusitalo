@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <!-- ═══════════════════════════════════════════════════════════════════
-     DANIEL UUSITALO / personal site v0.15.5
+     DANIEL UUSITALO / personal site v0.16.0
      Hand-written. No framework, no bundler. External dependencies: Google Fonts + GoatCounter (cookieless analytics).
-     Companion pages: writing.html (generated), press-kit.html, gallery.html, 404.html.
+     Companion pages: writing.html (generated), press-kit.html, gallery.html, 404.html; fi/ and sv/ in Finnish and Swedish.
      Project conventions & editing guide: see CLAUDE.md in this folder.
      ═══════════════════════════════════════════════════════════════════ -->
 <meta charset="utf-8">
@@ -15,6 +15,10 @@
 <meta name="author" content="Daniel Uusitalo">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://danieluusitalo.com/">
+<link rel="alternate" hreflang="en" href="https://danieluusitalo.com/">
+<link rel="alternate" hreflang="fi" href="https://danieluusitalo.com/fi/">
+<link rel="alternate" hreflang="sv" href="https://danieluusitalo.com/sv/">
+<link rel="alternate" hreflang="x-default" href="https://danieluusitalo.com/">
 <meta property="og:title" content="Daniel Uusitalo / European Venture Capitalist">
 <meta property="og:description" content="Daniel Uusitalo is a venture capitalist at 4impact capital, where he invests in early-stage European software companies across the Nordics, DACH and Benelux. Born in Finland and based in The Hague, he is a Climate Reality Leader and writes about start-ups, artificial intelligence and climate tech.">
 <meta property="og:type" content="profile">
@@ -202,7 +206,7 @@
 /* ═══ BASE · tokens + shared base ════════════════════════════════════
    Source of truth for the design system. tools/build-css.mjs copies it
    into every page between the GEN:BASECSS markers: index.html gets the
-   whole file, the other four pages get everything above the END TOKENS
+   whole file, the other six pages get everything above the END TOKENS
    line (the tokens, the wire row, and the shared base: reset, page
    chrome, layout and the photo treatment). Edit
    here, then run: node tools/build-css.mjs
@@ -396,7 +400,7 @@ html.js .wrow:not(.on){opacity:0;transform:translateY(10px)}
 }
 /* ═══ SHARED BASE · every page ═══════════════════════════════════════
    Reset, page chrome, the 12-column layout and the photo treatment.
-   Above the cut, so the four companion pages share them with
+   Above the cut, so the six companion pages share them with
    index.html. Nothing here starts hidden: the companions never set
    html.js, so a gated start state would never be released there. */
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1178,6 +1182,10 @@ html.js .ev:not(.on){opacity:0;transform:translateY(14px)}
   letter-spacing:var(--tr-cap);text-transform:uppercase;
   border-top:1px solid var(--line);padding-top:var(--s5);
 }
+/* language links: as quiet as the rest of the row, with a full tap area */
+.f-lang a{position:relative;transition:color var(--dur-quick)}
+.f-lang a::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:var(--tap);transform:translate(-50%,-50%)}
+.f-lang a:hover{color:var(--fg)}
 /* the [D] hint is also the switch, for touch screens with no keyboard */
 .f-neg{
   font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;
@@ -1458,7 +1466,7 @@ html.js .ev:not(.on){opacity:0;transform:translateY(14px)}
   </div>
   <!-- caption row: the version and the NOW rotator share one strip -->
   <div class="meta">
-    <span>PERSONAL SITE / V0.15.5</span>
+    <span>PERSONAL SITE / V0.16.0</span>
     <div class="nowline">NOW / <span id="rot">SOURCING THE NORDICS</span></div>
   </div>
   <h1>Daniel <span class="hollow">Uusitalo</span></h1>
@@ -1818,7 +1826,8 @@ html.js .ev:not(.on){opacity:0;transform:translateY(14px)}
     <div class="f-small">
       <span>&copy; 2026 Daniel Uusitalo. Hand-written, no cookies</span>
       <span>[1][2][3] tabs &middot; [G] grid &middot; [F] flash &middot; <button type="button" class="f-neg" id="neg-toggle" aria-pressed="false">[D] negative</button></span>
-      <span>V0.15.5 / DEPLOYED 2026.12.22</span>
+      <span class="f-lang"><span aria-current="page">EN</span> / <a href="/fi/" hreflang="fi" lang="fi" aria-label="Suomeksi">FI</a> / <a href="/sv/" hreflang="sv" lang="sv" aria-label="På svenska">SV</a></span>
+      <span>V0.16.0 / DEPLOYED 2026.12.22</span>
     </div>
   </div>
 </footer>
